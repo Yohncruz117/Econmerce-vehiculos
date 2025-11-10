@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cruz auto import Online venta de Vehículos Premium</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top bg-dark shadow-sm">
+        <div class="container-fluid">
+            <a class="navbar-brand logo-text" href="#">
+                <i class="fas fa-car-side me-2"></i> Cruz auto import
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#productos">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"> </a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <input class="form-control me-2" type="search" id="searchInput" placeholder="Buscar Marca, Modelo o Categoría" aria-label="Search">
+                    
+                    <button class="btn btn-outline-light position-relative" type="button" data-bs-toggle="modal" data-bs-target="#cartModal" id="openCartBtn" aria-label="Abrir Carrito de Compras">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span id="cartCount" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-section text-center d-flex align-items-center">
+        <div class="container">
+            <h1 class="display-4 fw-bold mb-4">Tu ruta segura empieza aquí.</h1>
+            <p class="lead">Importamos calidad, entregamos confianza cruz auto import.</p>
+        </div>
+    </section>
+    
+    <main class="container py-5" id="productos">
+        <h2 class="text-center mb-5 fw-bold text-dark">Vehículos Disponibles</h2>
+
+        <div id="loadingSpinner" class="d-flex justify-content-center my-5 text-primary" style="display: none;">
+            
+                <span class="visually-hidden">Cargando vehículos...</span>
+            </div>
+        </div>
+        
+        <div class="row" id="productsContainer">
+            </div>
+    </main>
+
+    <footer class="bg-dark text-white-50 py-4">
+        <div class="container text-center">
+            <p class="mb-0">&copy; Desarrollado oficialmente por Cruz auto import todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <div class="modal fade" id="cartModal" tabindex="-1" aria-labelledby="cartModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-dark text-white">
+                    <h5 class="modal-title" id="cartModalLabel"><i class="fas fa-shopping-cart me-2"></i>Tu Carrito de Compras</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="cartItems" class="list-group mb-3">
+                        </div>
+                    <p id="emptyCartMessage" class="text-center text-muted fw-bold" style="display: none;">El carrito está vacío. ¡Añade tu primer vehículo!</p>
+
+                    <h4 class="text-end mt-4">
+                        Total a Pagar: <span class="text-primary" id="cartTotal">$0.00</span>
+                    </h4>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Seguir Comprando</button>
+                    <button type="button" class="btn btn-success" id="checkoutBtn" data-bs-toggle="modal" data-bs-target="#paymentModal" disabled>
+                        <i class="fas fa-credit-card me-2"></i>Proceder al Pago
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="modal fade" id="paymentModal" tabindex="-1" aria-labelledby="paymentModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title" id="paymentModalLabel"><i class="fas fa-dollar-sign me-2"></i>Proceso de Pago</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="paymentForm">
+                        <div class="mb-3">
+                            <label for="fullName" class="form-label">Nombre Completo</label>
+                            <input type="text" class="form-control" id="fullName" required aria-describedby="nameHelp">
+                            <div id="nameHelp" class="form-text">Nombre del titular de la factura.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="cardNumber" class="form-label">Número de Tarjeta (Simulado)</label>
+                            <input type="text" class="form-control" id="cardNumber" pattern="[0-9]{16}" maxlength="16" required placeholder="XXXX XXXX XXXX XXXX">
+                        </div>
+                        <div class="alert alert-info" role="alert">
+                            ⚠️ Advertencia: Este proceso no requiere datos reales esto es solo una simulación a continuación se generará una factura PDF de prueba al hacer clic en "Confirmar Pago".
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-success" id="processPaymentBtn">
+                        <i class="fas fa-check-circle me-2"></i>Confirmar Pago
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="quantityModal" tabindex="-1" aria-labelledby="quantityModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content">
+                <div class="modal-header bg-warning text-dark">
+                    <h5 class="modal-title" id="quantityModalLabel"><i class="fas fa-plus-circle me-2"></i>Añadir Cantidad</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <p class="mb-3">¿Cuántas unidades desea añadir?</p>
+                    <input type="number" class="form-control text-center" id="quantityInput" value="1" min="1" max="99" aria-label="Cantidad de vehículos">
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <button type="button" class="btn btn-primary w-100" id="addToCartBtnModal">
+                        Añadir al Carrito
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="detailModal" tabindex="-1" aria-labelledby="detailModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-info text-white">
+                    <h5 class="modal-title" id="detailTitle">Detalle del Vehículo</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <img id="detailImage" src="" alt="Imagen del vehículo en detalle" class="img-fluid rounded shadow">
+                        </div>
+                        <div class="col-md-6">
+                            <h3 class="mb-3 text-primary" id="detailPrice">$0.00</h3>
+                            <ul class="list-group list-group-flush" id="detailList">
+                                </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                    <button type="button" class="btn btn-primary" id="detailAddToCartBtn">
+                        <i class="fas fa-cart-plus me-2"></i>Añadir a la Cesta
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>

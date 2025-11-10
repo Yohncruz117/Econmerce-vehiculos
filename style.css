@@ -1,0 +1,140 @@
+/*
+ * Archivo: style.css
+ * Descripción: Estilos para el ecommerce de vehículos "Garage Online", usando CSS3 y Bootstrap.
+ * Enfocado en UI/UX, responsividad y accesibilidad (WCAG).
+ */
+
+/* =================================
+    ESTILOS BASE Y ACCESIBILIDAD
+    ================================= */
+body {
+    font-family: 'Arial', sans-serif;
+    /* Ajuste para navbar fija (aprox 56px) 
+    Padding-top previene que el contenido se oculte detrás de la navbar fija.
+    */
+    padding-top: 56px; 
+    background-color: #f0f2f5; 
+    scroll-behavior: smooth;
+}
+
+/* =================================
+    HEADER Y NAVEGACIÓN
+    ================================= */
+.bg-dark {
+    background-color: #1e2e42 !important; /* Azul oscuro elegante */
+}
+
+.logo-text {
+    color: #ffffff !important;
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+/* Sección Hero con imagen de fondo */
+.hero-section {
+    /* Fondo con overlay oscuro para mejorar la legibilidad del texto blanco */
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1552519507-da3b142c6e3d?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D') no-repeat center center;
+    background-size: cover;
+    padding-top: 5rem !important;
+    padding-bottom: 5rem !important;
+    color: #fff;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.text-primary {
+    color: #0d6efd !important; /* Color primario de Bootstrap */
+}
+
+/* =================================
+    TARJETAS DE PRODUCTO
+    ================================= */
+.card-product {
+    border: 1px solid #e9ecef;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05); 
+}
+
+.card-product:hover {
+    transform: translateY(-8px); /* Efecto de elevación */
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+.card-img-top {
+    height: 220px; /* Altura fija para uniformidad */
+    object-fit: contain; /* Asegura que toda la imagen sea visible */
+    background-color: #ffffff; /* Fondo blanco para autos PNG */
+    padding: 10px;
+    border-bottom: 1px solid #f8f9fa;
+    cursor: pointer;
+}
+
+.card-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #343a40;
+    height: 3rem; /* Altura para títulos de 2 líneas */
+    overflow: hidden;
+}
+
+.card-text-description {
+    font-size: 0.9rem;
+    color: #6c757d;
+    height: 2.5rem; /* Altura para descripción de 2 líneas */
+    overflow: hidden;
+}
+
+.card-footer-flex {
+    margin-top: auto;
+    padding-top: 1rem;
+}
+
+.vehicle-logo {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+    margin-right: 5px;
+    border-radius: 50%;
+}
+
+/* =================================
+    ELEMENTOS DINÁMICOS
+    ================================= */
+
+/* Animación "pulse" para el contador del carrito */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+    100% { transform: scale(1); }
+}
+
+#cartCount {
+    min-width: 20px;
+    animation: pulse 1.5s infinite;
+}
+
+/* Modal de Carrito */
+#cartModal .list-group-item {
+    transition: background-color 0.2s;
+}
+#cartModal .list-group-item:hover {
+    background-color: #f8f9fa;
+}
+
+/* Modal de Detalle - Ajustes específicos */
+#detailModal .modal-body ul {
+    list-style: none;
+    padding-left: 0;
+}
+#detailModal .list-group-item {
+    border-left: none;
+    border-right: none;
+}
